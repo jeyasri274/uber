@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Request a Ride - Uber-Style Ride Management</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FAF0E6; /* Nude beige/cream */
+            color: #333; /* Dark gray */
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .nav a {
+            display: inline-block;
+            margin: 0 15px;
+            padding: 10px 20px;
+            background-color: #333;
+            color: #FAF0E6;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .nav a:hover {
+            background-color: #555;
+        }
+        .section {
+            background-color: #FFF;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 3px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: end;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 150px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #333;
+            color: #FAF0E6;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📍 Request a Ride</h1>
+        <div class="nav">
+            <a href="/">Home</a>
+            <a href="/users">👥 Users</a>
+            <a href="/drivers">🚖 Drivers</a>
+            <a href="/request-ride">📍 Request a Ride</a>
+            <a href="/rides">🛣️ Rides</a>
+        </div>
+        <div class="section">
+            <h2>Request a New Ride</h2>
+            <form th:action="@{/rides}" method="post">
+                <input type="number" name="userId" placeholder="User ID" required>
+                <input type="text" name="pickupLocation" placeholder="Pickup Location" required>
+                <input type="text" name="dropLocation" placeholder="Drop Location" required>
+                <button type="submit">🚗 Request Ride</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
