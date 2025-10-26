@@ -110,7 +110,7 @@
                         <td th:text="${ride.driver != null ? ride.driver.name : 'Unassigned'}"></td>
                         <td th:text="${ride.pickupLocation}"></td>
                         <td th:text="${ride.dropLocation}"></td>
-                        <td th:class="'status-' + ${ride.status.toLowerCase()}" th:text="${ride.status}"></td>
+                        <td th:class="'status-' + ${#strings.toLowerCase(ride.status)}" th:text="${ride.status}"></td>
                         <td th:text="${ride.fare != null ? '$' + ride.fare : 'N/A'}"></td>
                     </tr>
                 </tbody>
